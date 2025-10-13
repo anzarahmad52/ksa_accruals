@@ -100,27 +100,9 @@ bench migrate
 bench build
 bench clear-cache
 
-Folder Structure
-ksa_accruals/
-├── ksa_accruals/
-│   ├── doctype/
-│   │   └── recurring_accrual_entry/
-│   │       ├── recurring_accrual_entry.py
-│   │       ├── recurring_accrual_entry.js
-│   │       ├── recurring_accrual_entry.json
-│   ├── patches/
-│   │   └── fix_reference_link.py
-│   ├── hooks.py
-│   ├── __init__.py
-├── setup.py
-├── MANIFEST.in
-└── README.md
-
 Developed by
 
-Bitvera Technologies
-ERPNext Implementation Partner – Saudi Arabia
-Lead Developer: Anzar Ahmad
+Anzar Ahmad
 
 License
 
