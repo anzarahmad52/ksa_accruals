@@ -1,0 +1,122 @@
+{
+  "doctype": "DocType",
+  "name": "Accrual Type",
+  "module": "KSA Accruals",
+  "custom": 1,
+  "fields": [
+    {
+      "fieldname": "accrual_type_name",
+      "fieldtype": "Data",
+      "label": "Accrual Type Name",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "calculation_method",
+      "fieldtype": "Select",
+      "label": "Calculation Method",
+      "options": "\nFixed Monthly\n% of Basic Salary\nAnnual ÷ 12\nManual",
+      "reqd": 1
+    },
+    {
+      "fieldname": "is_fixed_amount",
+      "fieldtype": "Check",
+      "label": "Is Fixed Amount",
+      "default": 0,
+      "description": "If enabled, schedule posts the SAME amount each period (no division)."
+    },
+    {
+      "fieldname": "fixed_amount_basis",
+      "fieldtype": "Select",
+      "label": "Fixed Amount Basis",
+      "options": "Monthly\nAnnual",
+      "default": "Monthly",
+      "depends_on": "eval:doc.is_fixed_amount==1 || doc.calculation_method=='Fixed Monthly' || doc.calculation_method=='Annual ÷ 12'",
+      "mandatory_depends_on": "eval:doc.is_fixed_amount==1 || doc.calculation_method=='Fixed Monthly' || doc.calculation_method=='Annual ÷ 12'",
+      "description": "Defines whether the fixed amount is monthly or an annual amount."
+    },
+    {
+      "fieldname": "percentage_value",
+      "fieldtype": "Float",
+      "label": "Percentage (%)",
+      "description": "Used if method is % of Basic Salary",
+      "depends_on": "eval:doc.calculation_method=='% of Basic Salary'"
+    },
+    {
+      "fieldname": "fixed_monthly_amount",
+      "fieldtype": "Currency",
+      "label": "Fixed Amount",
+      "depends_on": "eval:doc.is_fixed_amount==1 || doc.calculation_method=='Fixed Monthly' || doc.calculation_method=='Annual ÷ 12'",
+      "description": "If fixed: amount to use per period (basis above). For Annual ÷ 12 this is the annual figure."
+    },
+
+    {
+      "fieldname": "section_defaults",
+      "fieldtype": "Section Break",
+      "label": "Defaults for Recurring Accrual Entry"
+    },
+    {
+      "fieldname": "default_mode",
+      "fieldtype": "Select",
+      "label": "Default Mode",
+      "options": "Prepaid\nPostpaid",
+      "description": "Auto-sets mode on Recurring Accrual Entry."
+    },
+    {
+      "fieldname": "default_frequency",
+      "fieldtype": "Select",
+      "label": "Default Frequency",
+      "options": "Monthly\nYearly",
+      "description": "Auto-sets frequency on Recurring Accrual Entry."
+    },
+    {
+      "fieldname": "default_expense_account",
+      "fieldtype": "Link",
+      "label": "Default Expense Account",
+      "options": "Account",
+      "reqd": 1
+    },
+    {
+      "fieldname": "default_asset_account",
+      "fieldtype": "Link",
+      "label": "Default Asset (Prepaid) Account",
+      "options": "Account",
+      "description": "Used when mode is Prepaid to credit the prepaid asset."
+    },
+    {
+      "fieldname": "default_liability_account",
+      "fieldtype": "Link",
+      "label": "Default Liability (Accrued) Account",
+      "options": "Account",
+      "reqd": 1,
+      "description": "Used when mode is Postpaid to credit the liability."
+    },
+    {
+      "fieldname": "default_cost_center",
+      "fieldtype": "Link",
+      "label": "Default Cost Center",
+      "options": "Cost Center"
+    },
+    {
+      "fieldname": "remarks",
+      "fieldtype": "Small Text",
+      "label": "Remarks"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ],
+  "is_tree": 0,
+  "sort_field": "accrual_type_name",
+  "sort_order": "ASC",
+  "track_changes": 1,
+  "track_seen": 1,
+  "engine": "InnoDB"
+}

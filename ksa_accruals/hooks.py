@@ -43,6 +43,12 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
+# doctype_js = {
+#     "Accrual Entry": "public/js/accrual_entry_list.js"
+# }
+doctype_js = {
+    "Accrual Entry": "public/js/accrual_entry.js",
+}
 # doctype_js = {"doctype" : "public/js/doctype.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -84,6 +90,9 @@ app_license = "mit"
 
 # before_install = "ksa_accruals.install.before_install"
 # after_install = "ksa_accruals.install.after_install"
+# Automatically ensure "Accrual Entry" exists in Journal Entry types
+after_install = "ksa_accruals.setup.after_install"
+
 
 # Uninstallation
 # ------------
@@ -146,6 +155,17 @@ app_license = "mit"
 # }
 
 # Scheduled Tasks
+scheduler_events = {
+    "daily": [
+        "ksa_accruals.api.recurring.generate_recurring_accruals",
+        "ksa_accruals.ksa_accruals.doctype.recurring_accrual_entry.recurring_accrual_entry.auto_post_due_accruals"
+    ],
+    "monthly": [
+        "ksa_accruals.api.accrual.process_monthly_accruals"
+    ]
+}
+
+
 # ---------------
 
 # scheduler_events = {
@@ -241,4 +261,19 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
+fixtures = [
+    {
+        "doctype": "Accrual Type",
+        "filters": {
+            "accrual_type_name": ["like", "Accrued%"]
+        }
+    },
+    {
+        "doctype": "Monthly Accrual Estimate"
+    },
+    {
+        "doctype": "Accrual Configuration"
+    }
+]
+
 

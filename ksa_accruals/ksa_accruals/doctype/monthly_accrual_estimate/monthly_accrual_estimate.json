@@ -1,0 +1,46 @@
+{
+  "doctype": "DocType",
+  "name": "Monthly Accrual Estimate",
+  "module": "KSA Accruals",
+  "custom": 1,
+  "fields": [
+    {
+      "fieldname": "accrual_type",
+      "fieldtype": "Link",
+      "label": "Accrual Type",
+      "options": "Accrual Type",
+      "reqd": 1
+    },
+    {
+      "fieldname": "accrual_month",
+      "fieldtype": "Date",
+      "label": "Accrual Month",
+      "reqd": 1
+    },
+    {
+      "fieldname": "estimated_amount",
+      "fieldtype": "Currency",
+      "label": "Estimated Amount",
+      "reqd": 1
+    },
+    {
+      "fieldname": "remarks",
+      "fieldtype": "Small Text",
+      "label": "Remarks"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ],
+  "sort_field": "accrual_month",
+  "sort_order": "DESC",
+  "track_changes": 1,
+  "track_seen": 1,
+  "engine": "InnoDB"
+}

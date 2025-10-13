@@ -1,0 +1,50 @@
+{
+  "doctype": "Report",
+  "name": "Accrual Summary",
+  "module": "KSA Accruals",
+  "ref_doctype": "Accrual Entry",
+  "report_type": "Script Report",
+  "is_standard": "Yes",
+  "add_total_row": 1,
+  "columns": [
+    {
+      "label": "Month",
+      "fieldname": "accrual_month",
+      "fieldtype": "Date",
+      "width": 120
+    },
+    {
+      "label": "Employee",
+      "fieldname": "employee",
+      "fieldtype": "Link",
+      "options": "Employee",
+      "width": 180
+    },
+    {
+      "label": "Employee Name",
+      "fieldname": "employee_name",
+      "fieldtype": "Data",
+      "width": 180
+    },
+    {
+      "label": "Accrual Type",
+      "fieldname": "accrual_type",
+      "fieldtype": "Link",
+      "options": "Accrual Type",
+      "width": 200
+    },
+    {
+      "label": "Amount",
+      "fieldname": "amount",
+      "fieldtype": "Currency",
+      "width": 120
+    },
+    {
+      "label": "Journal Entry",
+      "fieldname": "journal_entry",
+      "fieldtype": "Link",
+      "options": "Journal Entry",
+      "width": 180
+    }
+  ]
+}

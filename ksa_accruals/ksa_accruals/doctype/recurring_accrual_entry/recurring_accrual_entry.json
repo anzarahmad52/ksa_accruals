@@ -1,0 +1,143 @@
+{
+  "doctype": "DocType",
+  "name": "Recurring Accrual Entry",
+  "module": "KSA Accruals",
+  "custom": 1,
+  "fields": [
+    {
+      "fieldname": "accrual_type",
+      "fieldtype": "Link",
+      "label": "Accrual Type",
+      "options": "Accrual Type",
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "party_type",
+      "fieldtype": "Select",
+      "label": "Party Type",
+      "options": "Supplier\nCustomer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "party",
+      "fieldtype": "Dynamic Link",
+      "label": "Party",
+      "options": "party_type",
+      "reqd": 1
+    },
+    {
+      "fieldname": "mode",
+      "fieldtype": "Select",
+      "label": "Accrual Mode",
+      "options": "Prepaid\nPostpaid",
+      "reqd": 1
+    },
+    {
+      "fieldname": "frequency",
+      "fieldtype": "Select",
+      "label": "Frequency",
+      "options": "Monthly\nYearly",
+      "reqd": 1
+    },
+    {
+      "fieldname": "amount",
+      "fieldtype": "Currency",
+      "label": "Total Amount",
+      "reqd": 1
+    },
+    {
+      "fieldname": "currency",
+      "fieldtype": "Link",
+      "label": "Currency",
+      "options": "Currency"
+    },
+    {
+      "fieldname": "posting_date",
+      "fieldtype": "Date",
+      "label": "Start Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "end_date",
+      "fieldtype": "Date",
+      "label": "End Date",
+      "reqd": 1,
+      "insert_after": "posting_date"
+    },
+    {
+      "fieldname": "debit_account",
+      "fieldtype": "Link",
+      "label": "Debit Account",
+      "options": "Account",
+      "reqd": 1
+    },
+    {
+      "fieldname": "credit_account",
+      "fieldtype": "Link",
+      "label": "Credit Account",
+      "options": "Account",
+      "reqd": 1
+    },
+    {
+      "fieldname": "cost_center",
+      "fieldtype": "Link",
+      "label": "Cost Center",
+      "options": "Cost Center"
+    },
+    {
+      "fieldname": "remarks",
+      "fieldtype": "Small Text",
+      "label": "Remarks"
+    },
+    {
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Is Active",
+      "default": 1
+    },
+    {
+      "fieldname": "last_posting_date",
+      "fieldtype": "Date",
+      "label": "Last Posting Date",
+      "read_only": 1
+    },
+    {
+      "fieldname": "accrual_log",
+      "label": "Accrual Log",
+      "fieldtype": "Table",
+      "options": "Recurring Accrual Log",
+      "insert_after": "last_posting_date",
+      "read_only": 0
+    },
+    {
+      "fieldname": "journal_entry_created",
+      "fieldtype": "Link",
+      "label": "Last Journal Entry",
+      "options": "Journal Entry",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 0
+    }
+  ],
+  "is_submittable": 0,
+  "editable_grid": 0,
+  "track_changes": 1,
+  "track_seen": 1,
+  "sort_field": "modified",
+  "sort_order": "desc"
+}

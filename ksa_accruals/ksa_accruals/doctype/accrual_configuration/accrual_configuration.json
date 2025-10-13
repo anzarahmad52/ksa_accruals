@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "autoname": "format:{employee}-{accrual_type}",
+ "creation": "2025-05-26 15:14:01.243415",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "accrual_type",
+  "eosb_eligible",
+  "gosi_type",
+  "leave_days_per_year",
+  "ticket_amount_per_year",
+  "iqama_cost_per_year",
+  "ctc",
+  "accrual_start_date",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "accrual_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Accrual Type",
+   "options": "Accrual Type",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "eosb_eligible",
+   "fieldtype": "Check",
+   "label": "EOSB Eligible"
+  },
+  {
+   "description": "GOSI % is 12% for Saudi, 2% for Expat",
+   "fieldname": "gosi_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "GOSI Type",
+   "options": "\nSaudi\nExpat",
+   "reqd": 1
+  },
+  {
+   "fieldname": "leave_days_per_year",
+   "fieldtype": "Int",
+   "label": "Leave Days Per Year"
+  },
+  {
+   "fieldname": "ticket_amount_per_year",
+   "fieldtype": "Currency",
+   "label": "Ticket Amount Per Year"
+  },
+  {
+   "fieldname": "iqama_cost_per_year",
+   "fieldtype": "Currency",
+   "label": "Iqama Cost Per Year"
+  },
+  {
+   "fetch_from": "employee.ctc",
+   "fieldname": "ctc",
+   "fieldtype": "Currency",
+   "label": "Cost to Company (CTC)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "accrual_start_date",
+   "fieldtype": "Date",
+   "label": "Accrual Start Date"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "links": [],
+ "modified": "2025-05-26 17:32:53.337746",
+ "modified_by": "Administrator",
+ "module": "Ksa Accruals",
+ "name": "Accrual Configuration",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "HR Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "employee",
+ "sort_order": "ASC",
+ "states": [
+  {
+   "color": "Green",
+   "title": "Saudi"
+  },
+  {
+   "color": "Light Blue",
+   "title": "Expat"
+  }
+ ],
+ "track_changes": 1,
+ "track_seen": 1
+}
