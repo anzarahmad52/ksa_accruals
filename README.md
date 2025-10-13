@@ -103,6 +103,7 @@ bench clear-cache
 Developed by
 
 Anzar Ahmad
+anzarahmad52@gmail.com
 
 License
 
