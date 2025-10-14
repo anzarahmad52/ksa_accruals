@@ -91,7 +91,7 @@ doctype_js = {
 # before_install = "ksa_accruals.install.before_install"
 # after_install = "ksa_accruals.install.after_install"
 # Automatically ensure "Accrual Entry" exists in Journal Entry types
-after_install = "ksa_accruals.setup.after_install"
+after_install = "ksa_accruals.setup.after_install.after_install"
 
 
 # Uninstallation
